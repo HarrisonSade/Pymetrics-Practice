@@ -42,3 +42,7 @@ suited/suited.css   Suited tab styles
 To add the Suited tab to another site, copy `suited/`, include the three scripts and `suited.css`, then call `Suited.mount(el)` and `Suited.route(subpage)` from your router.
 
 *Not affiliated with Suited, Pymetrics, William Blair or any bank. The format is reconstructed from public candidate reports. For practice only.*
+
+## Task Alert
+
+`task-alert/` is a separate Chrome extension that alerts you when a new task appears on a Handshake page. See [its README](task-alert/README.md).

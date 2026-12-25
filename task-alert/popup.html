@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Task Alert</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#cfd6d2, #46504b); --soft: light-dark(#56615b, #aab5af); --accent: light-dark(#1f7a4d, #6fd0a0); }
+  body { width: 320px; margin: 0; padding: 16px; box-sizing: border-box; font: 14px/1.4 system-ui, sans-serif; }
+  h1 { font-size: 16px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; }
+  label { display: block; font-weight: 600; margin-top: 12px; }
+  label.row { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+  small, #status { color: var(--soft); font-weight: 400; overflow-wrap: anywhere; }
+  textarea, input[type=text], select { width: 100%; box-sizing: border-box; margin-top: 4px; padding: 6px 8px; font: inherit; border: 1px solid var(--line); border-radius: 6px; }
+  button { font: inherit; padding: 7px 12px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #watch { width: 100%; background: var(--accent); border-color: transparent; color: light-dark(#fff, #10241a); font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  #test { margin-top: 14px; }
+</style>
+<h1>Task Alert</h1>
+<p id="status" role="status"></p>
+<button id="watch">Watch this page</button>
+<label>Alert when this text appears
+  <textarea id="phrases" rows="4"></textarea></label>
+<small>One phrase per line, copied from the page. <span id="found"></span></small>
+<label>Or when this text disappears
+  <input type="text" id="empty" placeholder="e.g. No tasks available"></label>
+<label>Refresh the page when idle
+  <select id="refresh">
+    <option value="0">Never</option>
+    <option value="5">Every 5 minutes</option>
+    <option value="10">Every 10 minutes</option>
+    <option value="15">Every 15 minutes</option>
+  </select></label>
+<small>Check that Handshake allows this before turning it on.</small>
+<label class="row"><input type="checkbox" id="sound"> Play a sound</label>
+<label class="row"><input type="checkbox" id="phone"> Send to my phone with ntfy</label>
+<small id="topic" hidden></small>
+<div><button id="test">Send test alert</button> <small id="result" role="status"></small></div>
+<script src="core.js"></script>
+<script src="popup.js"></script>
+</html>

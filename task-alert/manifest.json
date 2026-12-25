@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Task Alert",
+  "version": "1.0.0",
+  "description": "Alerts you when a new task appears on a Handshake page you have open. It never clicks or claims anything.",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "alarms", "notifications", "offscreen"],
+  "host_permissions": ["https://*.joinhandshake.com/*", "https://ntfy.sh/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["https://*.joinhandshake.com/*"], "js": ["core.js", "content.js"], "run_at": "document_idle" }
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "Task Alert" },
+  "icons": { "128": "icon.png" }
+}
